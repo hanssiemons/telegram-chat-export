@@ -28,9 +28,18 @@ and how many of the 1000 you have left.
 1. Get an `api_id` and `api_hash` for your account at <https://my.telegram.org> (API development tools).
 2. Install Python 3.9 or newer, then:
 
+   Linux / macOS:
+
    ```
-   python -m venv venv
-   venv/bin/python -m pip install -r requirements.txt   # Windows: venv\Scripts\python -m pip install -r requirements.txt
+   python3 -m venv venv
+   venv/bin/python -m pip install -r requirements.txt
+   ```
+
+   Windows (cmd):
+
+   ```
+   py -m venv venv
+   venv\Scripts\python -m pip install -r requirements.txt
    ```
 
    The first run asks for `api_id` and `api_hash` and saves them in `.env` next to the script.
@@ -39,9 +48,19 @@ and how many of the 1000 you have left.
 
 ## Use
 
+Linux / macOS:
+
 ```
-venv/bin/python chatexport.py                         # Windows: venv\Scripts\python chatexport.py
+venv/bin/python chatexport.py
 ```
+
+Windows (cmd):
+
+```
+venv\Scripts\python chatexport.py
+```
+
+Options go after the command, e.g. `venv\Scripts\python chatexport.py --all`.
 
 The first run asks for your phone number and the login code Telegram sends you (and your
 2FA password if you have one). The login is stored in `chatexport.session`, so later runs
