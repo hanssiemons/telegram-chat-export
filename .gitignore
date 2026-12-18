@@ -1,0 +1,13 @@
+# Telegram logins: never commit
+*.session
+*.session-journal
+.env
+
+# Exports
+*.xlsx
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
