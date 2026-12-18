@@ -31,10 +31,11 @@ and how many of the 1000 you have left.
    ```
    python -m venv venv
    venv/bin/pip install -r requirements.txt      # Windows: venv\Scripts\pip install -r requirements.txt
-   cp .env.example .env                           # and fill in API_ID and API_HASH
    ```
 
-   You can also set `API_ID` and `API_HASH` as environment variables instead of a `.env` file.
+   The first run asks for `api_id` and `api_hash` and saves them in `.env` next to the script.
+   You can also fill in `.env` yourself (see `.env.example`) or set `API_ID` and `API_HASH` as
+   environment variables.
 
 ## Use
 

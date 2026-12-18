@@ -12,14 +12,15 @@ including how many of Telegram's 1000 supergroups/channels you have left.
     python chatexport.py --starred stars.txt  # mark chats (ids, one per line) as starred
     python chatexport.py -o mychats.xlsx --session work
 
-Needs API_ID and API_HASH from https://my.telegram.org (environment or a .env file).
-The first run asks for your phone number and login code and stores the session in
+Needs API_ID and API_HASH from https://my.telegram.org (environment or a .env file);
+if they are missing, the script asks for them and saves them to .env. The first run asks for your phone number and login code and stores the session in
 <session>.session; keep that file private, it is a login to your account.
 """
 
 import argparse
 import asyncio
 from datetime import datetime, timezone
+from pathlib import Path
 
 from decouple import config
 from openpyxl import Workbook
@@ -182,6 +183,24 @@ def write_xlsx(rows, me, path):
     wb.save(path)
 
 
+def credentials():
+    """API_ID and API_HASH from the environment or .env; asked for and saved to .env if missing."""
+    api_id, api_hash = config("API_ID", default=""), config("API_HASH", default="")
+    if api_id and api_hash:
+        return int(api_id), api_hash
+    print("No API_ID/API_HASH yet. Get them at https://my.telegram.org -> API development tools.")
+    while not api_id.strip().isdigit():
+        api_id = input("api_id: ")
+    while len(api_hash.strip()) != 32:
+        api_hash = input("api_hash (32 characters): ")
+    env = Path(__file__).resolve().parent / ".env"
+    with env.open("a") as f:
+        f.write(f"API_ID={api_id.strip()}\nAPI_HASH={api_hash.strip()}\n")
+    env.chmod(0o600)
+    print(f"Saved to {env}")
+    return int(api_id), api_hash.strip()
+
+
 def main():
     p = argparse.ArgumentParser(description="Export your Telegram chat list to Excel, with a filter and sort on every column.")
     p.add_argument("--session", default="chatexport", help="Telethon session name (file <name>.session), default: chatexport")
@@ -190,8 +209,7 @@ def main():
     p.add_argument("-o", "--output", help="xlsx file to write (default: chats-<session>-<date>.xlsx)")
     args = p.parse_args()
 
-    api_id = config("API_ID", cast=int)
-    api_hash = config("API_HASH")
+    api_id, api_hash = credentials()
     stars = read_starred(args.starred)
     rows, me = asyncio.run(fetch(args.session, api_id, api_hash, args.all, stars))
     path = args.output or f"chats-{args.session}-{datetime.now():%Y%m%d}.xlsx"
