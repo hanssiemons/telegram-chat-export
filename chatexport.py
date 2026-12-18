@@ -196,7 +196,6 @@ def credentials():
     env = Path(__file__).resolve().parent / ".env"
     with env.open("a") as f:
         f.write(f"API_ID={api_id.strip()}\nAPI_HASH={api_hash.strip()}\n")
-    env.chmod(0o600)
     print(f"Saved to {env}")
     return int(api_id), api_hash.strip()
 
