@@ -63,3 +63,7 @@ Options:
 - The script only reads your chat list; it sends nothing and changes nothing.
 - Do not run it on the same session file as another program that is running (for example a
   userbot): use a separate `--session` name.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
