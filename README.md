@@ -30,7 +30,7 @@ and how many of the 1000 you have left.
 
    ```
    python -m venv venv
-   venv/bin/pip install -r requirements.txt      # Windows: venv\Scripts\pip install -r requirements.txt
+   venv/bin/python -m pip install -r requirements.txt   # Windows: venv\Scripts\python -m pip install -r requirements.txt
    ```
 
    The first run asks for `api_id` and `api_hash` and saves them in `.env` next to the script.
@@ -40,7 +40,7 @@ and how many of the 1000 you have left.
 ## Use
 
 ```
-venv/bin/python chatexport.py
+venv/bin/python chatexport.py                         # Windows: venv\Scripts\python chatexport.py
 ```
 
 The first run asks for your phone number and the login code Telegram sends you (and your
